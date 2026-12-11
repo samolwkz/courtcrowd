@@ -64,13 +64,13 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
 
 ## Launch strategy
 
-Start with a few courts near Samuel so friends can be the first real users, then expand.
+Start with a few courts near Samuel (Walnut, CA) so friends can be the first real users, then expand.
 
 ## Current status
 
 - [ ] Phase 1: Map + courts
   - [x] Expo project created (TypeScript, Expo Router)
-  - [x] Map screen with 5 placeholder court pins (placeholder area: Austin, TX — swap for Samuel's city)
+  - [x] Map screen with 5 placeholder court pins (placeholder spots around Walnut, CA — Samuel's city)
   - [ ] Court detail screen (opens on pin tap)
   - [ ] Weather on court detail screen
 - [ ] Phase 2: Accounts + check-ins

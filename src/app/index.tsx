@@ -5,10 +5,10 @@ import { COURTS } from '../data/courts';
 
 // Where the map starts. latitudeDelta/longitudeDelta control the zoom level.
 const START_REGION = {
-  latitude: 30.275,
-  longitude: -97.75,
-  latitudeDelta: 0.12,
-  longitudeDelta: 0.12,
+  latitude: 34.0203,
+  longitude: -117.8654,
+  latitudeDelta: 0.08,
+  longitudeDelta: 0.08,
 };
 
 export default function MapScreen() {
