@@ -1,0 +1,79 @@
+# CourtCrowd
+
+CourtCrowd is a mobile app that shows real-time activity at pickleball courts: how many people are playing, how busy it is, how long the wait is, and what skill levels are there. Players can find a court that fits them before they drive over.
+
+See also `AGENTS.md` (Expo-specific rules: use `npx expo install`, Expo Router in `src/app/`, run typecheck before finishing).
+
+## About the developer
+
+Samuel is a high school student building this as a real working product, and new to app development.
+
+- Explain what you're doing in plain language, and say how to test each change on the phone (Expo Go).
+- Work in small steps. Finish one feature and make sure it runs before starting the next.
+- Before installing a new package or service, say what it is and why it's needed.
+
+## Core features (full vision)
+
+- **Draggable map**: pins for nearby courts; pan and zoom.
+- **Court detail page**: name, address, number of courts, indoor/outdoor, weather.
+- **Live player count**: how many people are at a court right now.
+- **Busyness level**: Empty / Light / Busy / Packed, based on players per court.
+- **Wait time estimate**: players waiting vs. open courts.
+- **Skill-level distribution**: beginner / intermediate / advanced mix right now.
+- **Weather status**: current conditions per court (matters most outdoors).
+- **Indoor facility booking**: reserve time at indoor courts.
+
+## Where the live data comes from
+
+User check-ins:
+- A player taps "I'm here" at a court and picks their skill level.
+- A check-in expires automatically (~2 hours) if they don't check out.
+- Player count, busyness, wait time and skill mix are all calculated from active check-ins.
+- Later: verify location so people can only check in near the court.
+
+## Business model (build last)
+
+- Subscription with tiers based on features.
+- Booking through the app is free; the only fees are a private court's own fees.
+
+## Long-term goal
+
+Scale to other court sports (tennis, basketball, padel, ...). Keep data models general: use a `sport` field; don't hard-code "pickleball" everywhere.
+
+## Tech stack
+
+- Expo (React Native) + TypeScript, tested with Expo Go.
+- Expo Router for screens (`src/app/`).
+- Supabase: Postgres database, accounts, real-time updates.
+- react-native-maps for the map.
+- Open-Meteo for weather (free, no API key).
+- API keys live in `.env`, which is never committed to git.
+
+## Project layout
+
+- `src/app/` — screens (each file is a screen; `_layout.tsx` is the navigator)
+- `src/data/courts.ts` — `Court` type and placeholder courts
+
+## Build plan
+
+1. **Map + courts**: map screen with ~5 placeholder court pins, court detail screen with weather.
+2. **Accounts + check-ins**: sign up/log in, check in/out, auto-expiring check-ins, live count.
+3. **Smart stats**: busyness, wait time, skill distribution.
+4. **Real court data**: real local courts; users can suggest new courts.
+5. **Booking + subscriptions**: indoor booking and paid tiers.
+
+## Launch strategy
+
+Start with a few courts near Samuel so friends can be the first real users, then expand.
+
+## Current status
+
+- [ ] Phase 1: Map + courts
+  - [x] Expo project created (TypeScript, Expo Router)
+  - [x] Map screen with 5 placeholder court pins (placeholder area: Austin, TX — swap for Samuel's city)
+  - [ ] Court detail screen (opens on pin tap)
+  - [ ] Weather on court detail screen
+- [ ] Phase 2: Accounts + check-ins
+- [ ] Phase 3: Smart stats
+- [ ] Phase 4: Real court data
+- [ ] Phase 5: Booking + subscriptions
