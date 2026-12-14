@@ -45,14 +45,20 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
 - Expo (React Native) + TypeScript, tested with Expo Go.
 - Expo Router for screens (`src/app/`).
 - Supabase: Postgres database, accounts, real-time updates.
-- react-native-maps for the map.
+- react-native-maps for the map on phones; Leaflet + react-leaflet (OpenStreetMap) for the browser preview.
 - Open-Meteo for weather (free, no API key).
 - API keys live in `.env`, which is never committed to git.
 
 ## Project layout
 
 - `src/app/` — screens (each file is a screen; `_layout.tsx` is the navigator)
+- `src/components/CourtMap.tsx` — phone map; `CourtMap.web.tsx` — browser map (Expo picks by platform)
+- `src/components/mapRegion.ts` — map start position (Walnut, CA)
 - `src/data/courts.ts` — `Court` type and placeholder courts
+
+## Running it
+
+Samuel develops on a Chromebook (Linux terminal, "penguin"). Start with `npx expo start --tunnel` (needs `npx expo login` once). Press `w` or open the Web link for the browser preview; scan the QR code with Expo Go for the phone. The browser preview is a convenience — the phone is the real test.
 
 ## Build plan
 
@@ -71,6 +77,7 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
 - [ ] Phase 1: Map + courts
   - [x] Expo project created (TypeScript, Expo Router)
   - [x] Map screen with 5 placeholder court pins (placeholder spots around Walnut, CA — Samuel's city)
+  - [x] Browser preview of the map (Leaflet)
   - [ ] Court detail screen (opens on pin tap)
   - [ ] Weather on court detail screen
 - [ ] Phase 2: Accounts + check-ins
