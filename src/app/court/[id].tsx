@@ -1,0 +1,70 @@
+// Court detail screen. Opened from the map at /court/<id>.
+// Next step: add current weather here.
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { getCourtById } from '../../data/courts';
+
+export default function CourtDetailScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const court = getCourtById(id);
+
+  if (!court) {
+    return (
+      <View style={styles.centered}>
+        <Stack.Screen options={{ title: 'Court not found' }} />
+        <Text>We couldn't find that court.</Text>
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      {/* Puts the court's name in the top bar */}
+      <Stack.Screen options={{ title: court.name }} />
+
+      <Text style={styles.name}>{court.name}</Text>
+      <Text style={styles.address}>{court.address}</Text>
+
+      <View style={styles.section}>
+        <InfoRow label="Sport" value={capitalize(court.sport)} />
+        <InfoRow label="Courts" value={String(court.courtCount)} />
+        <InfoRow label="Setting" value={court.indoor ? 'Indoor' : 'Outdoor'} />
+      </View>
+    </ScrollView>
+  );
+}
+
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.value}>{value}</Text>
+    </View>
+  );
+}
+
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+const styles = StyleSheet.create({
+  centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  container: { padding: 20, gap: 8 },
+  name: { fontSize: 24, fontWeight: '700' },
+  address: { fontSize: 15, color: '#555' },
+  section: {
+    marginTop: 16,
+    backgroundColor: '#f3f4f6',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#d1d5db',
+  },
+  label: { fontSize: 16, color: '#555' },
+  value: { fontSize: 16, fontWeight: '600' },
+});

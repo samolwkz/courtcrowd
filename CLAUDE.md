@@ -52,6 +52,8 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
 ## Project layout
 
 - `src/app/` — screens (each file is a screen; `_layout.tsx` is the navigator)
+  - `index.tsx` — map + bottom card for the tapped court
+  - `court/[id].tsx` — court detail screen
 - `src/components/CourtMap.tsx` — phone map; `CourtMap.web.tsx` — browser map (Expo picks by platform)
 - `src/components/mapRegion.ts` — map start position (Walnut, CA)
 - `src/data/courts.ts` — `Court` type and placeholder courts
@@ -78,7 +80,7 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
   - [x] Expo project created (TypeScript, Expo Router)
   - [x] Map screen with 5 placeholder court pins (placeholder spots around Walnut, CA — Samuel's city)
   - [x] Browser preview of the map (Leaflet)
-  - [ ] Court detail screen (opens on pin tap)
+  - [x] Court detail screen (tap pin → bottom card → "View court")
   - [ ] Weather on court detail screen
 - [ ] Phase 2: Accounts + check-ins
 - [ ] Phase 3: Smart stats

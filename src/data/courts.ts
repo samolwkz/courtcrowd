@@ -23,3 +23,8 @@ export const COURTS: Court[] = [
   { id: 'court-4', name: 'Sample Court – South Walnut', address: 'Placeholder address', sport: 'pickleball', latitude: 34.0020, longitude: -117.8700, courtCount: 3, indoor: false },
   { id: 'court-5', name: 'Sample Indoor Club – West', address: 'Placeholder address', sport: 'pickleball', latitude: 34.0260, longitude: -117.8920, courtCount: 10, indoor: true },
 ];
+
+// Look up one court by its id (used by the court detail screen).
+export function getCourtById(id: string): Court | undefined {
+  return COURTS.find((court) => court.id === id);
+}

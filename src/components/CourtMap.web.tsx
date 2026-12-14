@@ -1,13 +1,17 @@
 // Browser version of the court map, using Leaflet + OpenStreetMap (free, no API key).
 // Only used for previewing in a web browser; the phone app uses CourtMap.tsx.
 import 'leaflet/dist/leaflet.css';
-import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
-import type { Court } from '../data/courts';
+import { CircleMarker, MapContainer, TileLayer, useMapEvents } from 'react-leaflet';
+import type { CourtMapProps } from './CourtMap';
 import { START_REGION, START_ZOOM_WEB } from './mapRegion';
 
-type Props = { courts: Court[] };
+// Listens for clicks on empty map space.
+function MapClickListener({ onClick }: { onClick: () => void }) {
+  useMapEvents({ click: onClick });
+  return null;
+}
 
-export default function CourtMap({ courts }: Props) {
+export default function CourtMap({ courts, selectedId, onSelectCourt, onClearSelection }: CourtMapProps) {
   return (
     <MapContainer
       center={[START_REGION.latitude, START_REGION.longitude]}
@@ -18,20 +22,22 @@ export default function CourtMap({ courts }: Props) {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+      <MapClickListener onClick={onClearSelection} />
       {courts.map((court) => (
         // CircleMarker = a round pin drawn by the browser (no image files needed).
         <CircleMarker
           key={court.id}
           center={[court.latitude, court.longitude]}
-          radius={10}
-          pathOptions={{ color: '#ffffff', weight: 2, fillColor: '#e5383b', fillOpacity: 1 }}
-        >
-          <Popup>
-            <strong>{court.name}</strong>
-            <br />
-            {court.courtCount} courts · {court.indoor ? 'Indoor' : 'Outdoor'}
-          </Popup>
-        </CircleMarker>
+          radius={court.id === selectedId ? 13 : 10}
+          pathOptions={{
+            color: '#ffffff',
+            weight: 2,
+            fillColor: court.id === selectedId ? '#1d4ed8' : '#e5383b',
+            fillOpacity: 1,
+            bubblingMouseEvents: false, // clicking a pin shouldn't also count as clicking the map
+          }}
+          eventHandlers={{ click: () => onSelectCourt(court) }}
+        />
       ))}
     </MapContainer>
   );
