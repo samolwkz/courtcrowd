@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CourtMap from '../components/CourtMap';
+import DevConnectionBadge from '../components/DevConnectionBadge';
 import { COURTS, type Court } from '../data/courts';
 
 export default function MapScreen() {
@@ -19,6 +20,7 @@ export default function MapScreen() {
         onSelectCourt={setSelected}
         onClearSelection={() => setSelected(null)}
       />
+      <DevConnectionBadge />
 
       {selected && (
         <View style={[styles.card, { bottom: 16 + insets.bottom }]}>

@@ -58,6 +58,8 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
 - `src/components/WeatherCard.tsx` — weather box on the court screen
 - `src/services/weather.ts` — Open-Meteo request, weather-code labels, play-conditions note
 - `src/hooks/useWeather.ts` — loads weather with loading/error/retry
+- `src/lib/supabase.ts` — the Supabase connection (reads `.env`; see `.env.example`)
+- `src/components/DevConnectionBadge.tsx` — dev-only "Supabase: connected" badge on the map
 - `src/components/mapRegion.ts` — map start position (Walnut, CA)
 - `src/data/courts.ts` — `Court` type and placeholder courts
 
@@ -93,6 +95,11 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
   - [x] Court detail screen (tap pin → bottom card → "View court")
   - [x] Weather on court detail screen (Open-Meteo; outdoor "good to play?" note) — confirmed working
 - [ ] Phase 2: Accounts + check-ins
+  - [x] Weather auto-refresh (bonus, end of Phase 1)
+  - [x] Supabase client + .env setup + dev connection badge on the map — waiting on Samuel's Supabase project
+  - [ ] Sign up / log in (email + password)
+  - [ ] Check in / check out with skill level; check-ins expire after 2 hours
+  - [ ] Live player count on the court screen (Supabase realtime)
 - [ ] Phase 3: Smart stats
 - [ ] Phase 4: Real court data
 - [ ] Phase 5: Booking + subscriptions
