@@ -55,6 +55,9 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
   - `index.tsx` — map + bottom card for the tapped court
   - `court/[id].tsx` — court detail screen
 - `src/components/CourtMap.tsx` — phone map; `CourtMap.web.tsx` — browser map (Expo picks by platform)
+- `src/components/WeatherCard.tsx` — weather box on the court screen
+- `src/services/weather.ts` — Open-Meteo request, weather-code labels, play-conditions note
+- `src/hooks/useWeather.ts` — loads weather with loading/error/retry
 - `src/components/mapRegion.ts` — map start position (Walnut, CA)
 - `src/data/courts.ts` — `Court` type and placeholder courts
 
@@ -81,7 +84,7 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
   - [x] Map screen with 5 placeholder court pins (placeholder spots around Walnut, CA — Samuel's city)
   - [x] Browser preview of the map (Leaflet)
   - [x] Court detail screen (tap pin → bottom card → "View court")
-  - [ ] Weather on court detail screen
+  - [x] Weather on court detail screen (Open-Meteo; outdoor "good to play?" note) — waiting on Samuel to confirm real weather loads
 - [ ] Phase 2: Accounts + check-ins
 - [ ] Phase 3: Smart stats
 - [ ] Phase 4: Real court data

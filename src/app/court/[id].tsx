@@ -1,7 +1,7 @@
 // Court detail screen. Opened from the map at /court/<id>.
-// Next step: add current weather here.
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import WeatherCard from '../../components/WeatherCard';
 import { getCourtById } from '../../data/courts';
 
 export default function CourtDetailScreen() {
@@ -30,6 +30,8 @@ export default function CourtDetailScreen() {
         <InfoRow label="Courts" value={String(court.courtCount)} />
         <InfoRow label="Setting" value={court.indoor ? 'Indoor' : 'Outdoor'} />
       </View>
+
+      <WeatherCard court={court} />
     </ScrollView>
   );
 }
