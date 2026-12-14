@@ -1,8 +1,9 @@
 // Account screen: who you're logged in as, and a Log out button.
-import { Redirect, router } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { displayName, useAuth } from '../lib/auth';
+import { closePopup } from '../lib/navigation';
 import { supabase } from '../lib/supabase';
 
 export default function AccountScreen() {
@@ -17,8 +18,7 @@ export default function AccountScreen() {
     setBusy(true);
     await supabase.auth.signOut();
     setBusy(false);
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
+    closePopup();
   }
 
   return (

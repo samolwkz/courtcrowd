@@ -58,8 +58,11 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
 - `src/components/WeatherCard.tsx` — weather box on the court screen
 - `src/services/weather.ts` — Open-Meteo request, weather-code labels, play-conditions note
 - `src/hooks/useWeather.ts` — loads weather with loading/error/retry
+- `supabase/migrations/` — database setup scripts, run in order in Supabase → SQL Editor. Never edit one that has already been run; add a new numbered file instead.
+- `src/services/checkIns.ts`, `src/hooks/useCheckIn.ts`, `src/components/CheckInCard.tsx` — check in/out + player count on the court screen
+- `src/lib/navigation.ts` — `closePopup()` for Log in/Account (go back, or to a fallback page)
 - `src/lib/auth.tsx` — `AuthProvider` + `useAuth()` (who is logged in)
-- `src/app/login.tsx`, `src/app/account.tsx` — log in / sign up, and account + log out (modals)
+- `src/app/login.tsx`, `src/app/account.tsx` — log in / sign up (accepts `returnTo`), and account + log out. Normal stack screens, not modals: modals lost the back history on web.
 - `src/lib/supabase.ts` — the Supabase connection (reads `.env`; see `.env.example`)
 - `src/components/DevConnectionBadge.tsx` — dev-only "Supabase: connected" badge on the map
 - `src/components/mapRegion.ts` — map start position (Walnut, CA)
@@ -81,6 +84,12 @@ Samuel develops on a Chromebook (Linux terminal, "penguin"). Start with `npx exp
 
 Start with a few courts near Samuel (Walnut, CA) so friends can be the first real users, then expand.
 
+## Privacy rules (important: many users may be teens)
+
+- Nobody can see WHO is at a court. Apps only get totals via `court_activity()`.
+- Players can read only their own check-ins (Row Level Security).
+- All check-in changes go through `check_in()` / `check_out()` database functions; the app cannot insert/update rows directly.
+
 ## Future ideas (not scheduled yet)
 
 - **Fun, cartoon-style 3D map** — simpler and more playful than a normal map.
@@ -99,8 +108,8 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
 - [ ] Phase 2: Accounts + check-ins
   - [x] Weather auto-refresh (bonus, end of Phase 1)
   - [x] Supabase client + .env setup + dev connection badge on the map — confirmed connected
-  - [x] Sign up / log in / log out (email + password, name saved as display_name) — waiting on Samuel to test with real Supabase
-  - [ ] Check in / check out with skill level; check-ins expire after 2 hours
+  - [x] Sign up / log in / log out (email + password, name saved as display_name) — confirmed working with real Supabase
+  - [x] Check in / check out with skill level; check-ins expire after 2 hours (DB: supabase/migrations/0001_check_ins.sql) — waiting on Samuel to run the SQL and test
   - [ ] Live player count on the court screen (Supabase realtime)
 - [ ] Before launch: turn Supabase "Confirm email" back ON (Authentication → Sign In / Providers → Email) and set up email redirect + custom SMTP. It's OFF during development.
 - [ ] Phase 3: Smart stats

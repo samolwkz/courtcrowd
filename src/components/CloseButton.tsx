@@ -1,5 +1,5 @@
-// "Close" button for pop-up screens (Log in, Account). Goes back, or to the map.
-import { router } from 'expo-router';
+// "Close" button for the Log in and Account screens. Goes back, or to the map.
+import { closePopup } from '../lib/navigation';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 export default function CloseButton() {
@@ -7,7 +7,7 @@ export default function CloseButton() {
     <Pressable
       style={styles.button}
       hitSlop={8}
-      onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      onPress={() => closePopup()}
     >
       <Text style={styles.text}>Close</Text>
     </Pressable>

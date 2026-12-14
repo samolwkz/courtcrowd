@@ -15,8 +15,8 @@ export default function RootLayout() {
           options={{ title: 'CourtCrowd', headerRight: () => <AccountButton /> }}
         />
         <Stack.Screen name="court/[id]" options={{ title: 'Court', headerBackTitle: 'Map' }} />
-        <Stack.Screen name="login" options={{ title: 'Log in', presentation: 'modal', headerRight: () => <CloseButton /> }} />
-        <Stack.Screen name="account" options={{ title: 'Account', presentation: 'modal', headerRight: () => <CloseButton /> }} />
+        <Stack.Screen name="login" options={{ title: 'Log in', headerRight: () => <CloseButton /> }} />
+        <Stack.Screen name="account" options={{ title: 'Account', headerRight: () => <CloseButton /> }} />
       </Stack>
     </AuthProvider>
   );

@@ -2,8 +2,10 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import CheckInCard from '../../components/CheckInCard';
 import WeatherCard from '../../components/WeatherCard';
 import { getCourtById, type Court } from '../../data/courts';
+import { useCheckIn } from '../../hooks/useCheckIn';
 import { useWeather } from '../../hooks/useWeather';
 
 export default function CourtDetailScreen() {
@@ -24,12 +26,13 @@ export default function CourtDetailScreen() {
 
 function CourtDetail({ court }: { court: Court }) {
   const weather = useWeather(court.latitude, court.longitude);
+  const checkIns = useCheckIn(court.id);
   const [pulling, setPulling] = useState(false);
 
   // Pull down on the screen to refresh (phones).
   async function onPullToRefresh() {
     setPulling(true);
-    await weather.reload();
+    await Promise.all([weather.reload(), checkIns.reload()]);
     setPulling(false);
   }
 
@@ -49,6 +52,8 @@ function CourtDetail({ court }: { court: Court }) {
         <InfoRow label="Courts" value={String(court.courtCount)} />
         <InfoRow label="Setting" value={court.indoor ? 'Indoor' : 'Outdoor'} />
       </View>
+
+      <CheckInCard state={checkIns} />
 
       <WeatherCard court={court} weather={weather} />
     </ScrollView>

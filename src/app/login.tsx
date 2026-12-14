@@ -1,5 +1,5 @@
-// Log in / create account screen. Opens on top of the map (as a "modal").
-import { router } from 'expo-router';
+// Log in / create account screen. Opened from the map or a court screen.
+import { useLocalSearchParams } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
@@ -12,11 +12,14 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { closePopup } from '../lib/navigation';
 import { supabase } from '../lib/supabase';
 
 type Mode = 'login' | 'signup';
 
 export default function LoginScreen() {
+  // Where to go after logging in, if there's no screen to go back to (e.g. "/court/court-1").
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
   const [mode, setMode] = useState<Mode>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -50,7 +53,7 @@ export default function LoginScreen() {
       });
       setBusy(false);
       if (error) return setError(friendlyError(error.message));
-      closeScreen(); // logged in: go back to the map
+      closePopup(returnTo); // logged in: go back to where you were
     } else {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
@@ -60,7 +63,7 @@ export default function LoginScreen() {
       setBusy(false);
       if (error) return setError(friendlyError(error.message));
       if (data.session) {
-        closeScreen(); // account made and logged in
+        closePopup(returnTo); // account made and logged in
       } else {
         // Happens if "Confirm email" is turned on in Supabase.
         setNotice('Account created! Check your email for a confirmation link, then log in.');
@@ -210,9 +213,3 @@ const styles = StyleSheet.create({
   buttonBusy: { opacity: 0.7 },
   buttonText: { color: 'white', fontSize: 16, fontWeight: '600' },
 });
-
-// Go back to where you came from, or to the map if this screen was opened directly.
-function closeScreen() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/');
-}
