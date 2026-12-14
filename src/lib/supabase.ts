@@ -36,18 +36,24 @@ if (Platform.OS !== 'web') {
 }
 
 export type ConnectionStatus = 'not-configured' | 'connected' | 'bad-key' | 'unreachable';
+export type ConnectionResult = { status: ConnectionStatus; detail?: string };
 
 // Quick check that the address and key work (used by the dev status badge).
-export async function checkSupabaseConnection(): Promise<ConnectionStatus> {
-  if (!isSupabaseConfigured) return 'not-configured';
+// "detail" says exactly what went wrong, to make problems easier to fix.
+export async function checkSupabaseConnection(): Promise<ConnectionResult> {
+  if (!isSupabaseConfigured) return { status: 'not-configured' };
+  const url = `${supabaseUrl.replace(/\/+$/, '')}/auth/v1/health`;
   try {
-    const response = await fetch(`${supabaseUrl}/auth/v1/health`, {
-      headers: { apikey: supabaseKey },
-    });
-    if (response.ok) return 'connected';
-    if (response.status === 401 || response.status === 403) return 'bad-key';
-    return 'unreachable';
-  } catch {
-    return 'unreachable';
+    const response = await fetch(url, { headers: { apikey: supabaseKey } });
+    if (response.ok) return { status: 'connected' };
+    const body = (await response.text()).slice(0, 120);
+    console.warn('Supabase check failed:', response.status, body, 'URL:', url);
+    if (response.status === 401 || response.status === 403) {
+      return { status: 'bad-key', detail: `${response.status} ${body}` };
+    }
+    return { status: 'unreachable', detail: `${response.status} ${body}` };
+  } catch (err) {
+    console.warn('Supabase check failed:', err, 'URL:', url);
+    return { status: 'unreachable', detail: `${String(err)} (${supabaseUrl})` };
   }
 }
