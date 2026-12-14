@@ -86,12 +86,12 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
 
 ## Current status
 
-- [ ] Phase 1: Map + courts
+- [x] Phase 1: Map + courts (done 2026-12-14)
   - [x] Expo project created (TypeScript, Expo Router)
   - [x] Map screen with 5 placeholder court pins (placeholder spots around Walnut, CA — Samuel's city)
   - [x] Browser preview of the map (Leaflet)
   - [x] Court detail screen (tap pin → bottom card → "View court")
-  - [x] Weather on court detail screen (Open-Meteo; outdoor "good to play?" note) — waiting on Samuel to confirm real weather loads
+  - [x] Weather on court detail screen (Open-Meteo; outdoor "good to play?" note) — confirmed working
 - [ ] Phase 2: Accounts + check-ins
 - [ ] Phase 3: Smart stats
 - [ ] Phase 4: Real court data
