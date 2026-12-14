@@ -1,8 +1,10 @@
 // Court detail screen. Opened from the map at /court/<id>.
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import WeatherCard from '../../components/WeatherCard';
-import { getCourtById } from '../../data/courts';
+import { getCourtById, type Court } from '../../data/courts';
+import { useWeather } from '../../hooks/useWeather';
 
 export default function CourtDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -17,8 +19,25 @@ export default function CourtDetailScreen() {
     );
   }
 
+  return <CourtDetail court={court} />;
+}
+
+function CourtDetail({ court }: { court: Court }) {
+  const weather = useWeather(court.latitude, court.longitude);
+  const [pulling, setPulling] = useState(false);
+
+  // Pull down on the screen to refresh (phones).
+  async function onPullToRefresh() {
+    setPulling(true);
+    await weather.reload();
+    setPulling(false);
+  }
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      refreshControl={<RefreshControl refreshing={pulling} onRefresh={onPullToRefresh} />}
+    >
       {/* Puts the court's name in the top bar */}
       <Stack.Screen options={{ title: court.name }} />
 
@@ -31,7 +50,7 @@ export default function CourtDetailScreen() {
         <InfoRow label="Setting" value={court.indoor ? 'Indoor' : 'Outdoor'} />
       </View>
 
-      <WeatherCard court={court} />
+      <WeatherCard court={court} weather={weather} />
     </ScrollView>
   );
 }

@@ -1,7 +1,8 @@
 // Shows current weather for a court, plus a quick "good to play?" note.
+// The screen loads the weather (useWeather) and passes it in.
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Court } from '../data/courts';
-import { useWeather } from '../hooks/useWeather';
+import type { WeatherState } from '../hooks/useWeather';
 import { describeWeather, playStatus } from '../services/weather';
 
 const STATUS_COLORS = {
@@ -10,16 +11,27 @@ const STATUS_COLORS = {
   bad: { background: '#fee2e2', text: '#991b1b' },
 };
 
-export default function WeatherCard({ court }: { court: Court }) {
-  const { weather, loading, error, reload } = useWeather(court.latitude, court.longitude);
+type Props = { court: Court; weather: WeatherState };
+
+export default function WeatherCard({ court, weather: state }: Props) {
+  const { weather, loading, error, updatedAt, reload } = state;
 
   return (
     <View style={styles.card}>
-      <Text style={styles.heading}>Weather now</Text>
+      <View style={styles.headerRow}>
+        <Text style={styles.heading}>Weather now</Text>
+        {weather && (
+          <Pressable onPress={reload} disabled={loading} hitSlop={8}>
+            <Text style={[styles.refresh, loading && styles.refreshBusy]}>
+              {loading ? 'Updating…' : '↻ Refresh'}
+            </Text>
+          </Pressable>
+        )}
+      </View>
 
-      {loading && !weather ? (
+      {!weather && loading ? (
         <ActivityIndicator style={styles.spinner} />
-      ) : error ? (
+      ) : !weather && error ? (
         <View style={styles.errorBox}>
           <Text style={styles.errorText}>{error}</Text>
           <Pressable onPress={reload} style={styles.retryButton}>
@@ -46,10 +58,18 @@ export default function WeatherCard({ court }: { court: Court }) {
           </View>
 
           <PlayNote status={playStatus(weather, court.indoor)} />
+
+          {/* If a refresh failed, we still show the last reading, with a note. */}
+          {error && <Text style={styles.staleText}>Couldn't refresh. Showing the last reading.</Text>}
+          {updatedAt && <Text style={styles.updated}>Updated {formatTime(updatedAt)}</Text>}
         </>
       ) : null}
     </View>
   );
+}
+
+function formatTime(date: Date) {
+  return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
 function Detail({ label, value }: { label: string; value: string }) {
@@ -72,7 +92,10 @@ function PlayNote({ status }: { status: ReturnType<typeof playStatus> }) {
 
 const styles = StyleSheet.create({
   card: { marginTop: 16, backgroundColor: '#f3f4f6', borderRadius: 12, padding: 16, gap: 12 },
+  headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   heading: { fontSize: 13, fontWeight: '600', color: '#6b7280', textTransform: 'uppercase' },
+  refresh: { fontSize: 14, fontWeight: '600', color: '#1d4ed8' },
+  refreshBusy: { color: '#9ca3af' },
   spinner: { paddingVertical: 24 },
   mainRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   emoji: { fontSize: 44 },
@@ -84,6 +107,8 @@ const styles = StyleSheet.create({
   detailValue: { fontSize: 16, fontWeight: '600' },
   playNote: { borderRadius: 8, padding: 10 },
   playNoteText: { fontSize: 15, fontWeight: '600' },
+  staleText: { fontSize: 13, color: '#991b1b' },
+  updated: { fontSize: 12, color: '#6b7280' },
   errorBox: { gap: 8, alignItems: 'flex-start' },
   errorText: { color: '#991b1b' },
   retryButton: { backgroundColor: '#1d4ed8', borderRadius: 8, paddingVertical: 8, paddingHorizontal: 14 },
