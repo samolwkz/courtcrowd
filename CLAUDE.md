@@ -77,6 +77,13 @@ Samuel develops on a Chromebook (Linux terminal, "penguin"). Start with `npx exp
 
 Start with a few courts near Samuel (Walnut, CA) so friends can be the first real users, then expand.
 
+## Future ideas (not scheduled yet)
+
+- **Fun, cartoon-style 3D map** — simpler and more playful than a normal map.
+  - Easy first (works in Expo Go): cartoon pickleball/paddle pins, pins colored by busyness (after Phase 3), bounce/slide animations, decluttered map style, tilted 3D view.
+  - Later (needs a development build, not Expo Go): switch to Mapbox or MapLibre with a custom cartoon map style, 3D buildings/court models. Do this around when we make the development build for the App Store.
+- **CourtCrowd Roblox game** — play pickleball on a map of real courts showing live CourtCrowd data. Revisit after the app has real users (Roblox audience is young and Roblox limits linking to outside apps).
+
 ## Current status
 
 - [ ] Phase 1: Map + courts
