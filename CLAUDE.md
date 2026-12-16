@@ -58,7 +58,7 @@ Scale to other court sports (tennis, basketball, padel, ...). Keep data models g
 - `src/components/WeatherCard.tsx` — weather box on the court screen
 - `src/services/weather.ts` — Open-Meteo request, weather-code labels, play-conditions note
 - `src/hooks/useWeather.ts` — loads weather with loading/error/retry
-- `supabase/migrations/` — database setup scripts, run in order in Supabase → SQL Editor. Never edit one that has already been run; add a new numbered file instead.
+- `supabase/migrations/` — database setup scripts, run in order in Supabase → SQL Editor. Never edit one that has already been run; add a new numbered file instead. Samuel's Supabase project does NOT auto-grant table access to the app: every new table needs explicit `grant select/insert/... on ... to authenticated/anon` lines (plus RLS policies). Local test DBs must `revoke` the default grants to match.
 - `src/services/checkIns.ts`, `src/hooks/useCheckIn.ts`, `src/components/CheckInCard.tsx` — check in/out + player count on the court screen
 - `src/lib/navigation.ts` — `closePopup()` for Log in/Account (go back, or to a fallback page)
 - `src/lib/auth.tsx` — `AuthProvider` + `useAuth()` (who is logged in)
@@ -109,7 +109,7 @@ Start with a few courts near Samuel (Walnut, CA) so friends can be the first rea
   - [x] Weather auto-refresh (bonus, end of Phase 1)
   - [x] Supabase client + .env setup + dev connection badge on the map — confirmed connected
   - [x] Sign up / log in / log out (email + password, name saved as display_name) — confirmed working with real Supabase
-  - [x] Check in / check out with skill level; check-ins expire after 2 hours (DB: supabase/migrations/0001_check_ins.sql) — waiting on Samuel to run the SQL and test
+  - [x] Check in / check out with skill level; check-ins expire after 2 hours (DB: supabase/migrations/0001_check_ins.sql) — 0001 run; needs 0002 (read grant) run, then Samuel to test
   - [ ] Live player count on the court screen (Supabase realtime)
 - [ ] Before launch: turn Supabase "Confirm email" back ON (Authentication → Sign In / Providers → Email) and set up email redirect + custom SMTP. It's OFF during development.
 - [ ] Phase 3: Smart stats
