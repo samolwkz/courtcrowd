@@ -26,6 +26,11 @@ export default function CheckInCard({ state }: { state: CheckInState }) {
 
       {loading ? (
         <ActivityIndicator style={styles.spinner} />
+      ) : !activity ? (
+        // Couldn't load: show a dash, not a misleading "0".
+        <Text style={styles.count}>
+          <Text style={styles.countNumber}>–</Text> players here now
+        </Text>
       ) : (
         <Text style={styles.count}>
           <Text style={styles.countNumber}>{players}</Text> {players === 1 ? 'player' : 'players'} here now
